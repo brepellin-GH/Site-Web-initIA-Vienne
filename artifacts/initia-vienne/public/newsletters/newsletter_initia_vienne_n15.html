@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'IA en clair · N°15 · initIA Vienne</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #F4F1EC; font-family: 'Archivo', Arial, sans-serif; color: #2C2825; -webkit-font-smoothing: antialiased; }
+  .email-wrapper { max-width: 620px; margin: 0 auto; background: #FAF3E8; }
+  .header { background: #006D29; padding: 28px 40px 24px; border-bottom: 4px solid #F07E01; }
+  .header-label { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #F07E01; margin-bottom: 4px; }
+  .header-title { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; font-size: 28px; color: #FFFDF9; line-height: 1.2; }
+  .header-title span { color: #F07E01; }
+  .section-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #F07E01; margin-bottom: 6px; }
+  .section-title { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; font-size: 21px; color: #006D29; line-height: 1.3; margin-bottom: 14px; }
+  .section-body { font-size: 15px; line-height: 1.8; color: #3D3830; margin-bottom: 24px; }
+  .section-body strong { color: #006D29; font-weight: 700; }
+  .image-block { margin: 20px 0 8px; border-radius: 0; overflow: hidden; }
+  .image-block img { width: 100%; display: block; }
+  .image-caption { font-size: 12px; color: #9A9088; text-align: center; margin-bottom: 24px; font-style: italic; padding: 0 10px; }
+  .actu-block { background: #FFF8F0; border-left: 4px solid #F07E01; border-radius: 0; padding: 20px 24px; margin-bottom: 28px; }
+  .actu-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #F07E01; margin-bottom: 8px; }
+  .actu-title { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; font-size: 17px; color: #006D29; margin-bottom: 10px; line-height: 1.3; }
+  .actu-body { font-size: 14px; line-height: 1.75; color: #3D3830; }
+  .actu-body strong { color: #006D29; }
+  .divider { height: 1px; background: #D4C9B8; margin: 28px 0; }
+  .tool-card { background: #F4F1EC; border-radius: 0; padding: 24px 26px; margin-bottom: 28px; }
+  .tool-badge { display: inline-block; background: #F07E01; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 0; margin-bottom: 10px; }
+  .tool-title { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; font-size: 17px; color: #006D29; margin-bottom: 16px; line-height: 1.3; }
+  .question-block { border: 1.5px solid #D4C9B8; border-radius: 0; padding: 24px 26px; margin-bottom: 28px; }
+  .question-quote { font-family: 'Archivo', Arial, sans-serif; font-size: 15px; font-style: italic; color: #4A4540; margin-bottom: 14px; line-height: 1.6; padding-left: 16px; border-left: 3px solid #F07E01; }
+  .question-answer { font-size: 14px; line-height: 1.75; color: #3D3830; }
+  .question-answer strong { color: #006D29; }
+  .cta-block { background: #006D29; border-radius: 0; padding: 26px 28px; margin-bottom: 36px; text-align: center; }
+  .cta-block p { font-size: 14px; line-height: 1.7; color: rgba(255,253,249,0.85); margin-bottom: 16px; }
+  .cta-block p strong { color: #FFFDF9; }
+  .cta-button { display: inline-block; background: #F07E01; color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; padding: 11px 24px; border-radius: 0; }
+  .next-issue { margin-bottom: 40px; padding: 20px 0; border-top: 1px dashed #D4C9B8; }
+  .next-issue-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #7A7068; margin-bottom: 8px; }
+  .next-issue-text { font-family: 'Archivo', Arial, sans-serif; font-size: 15px; color: #006D29; font-style: italic; margin-bottom: 4px; }
+  .next-issue-sub { font-size: 13px; color: #7A7068; }
+  .footer { background: #006D29; padding: 32px 40px; }
+  .footer-name { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; font-size: 16px; color: #FFFDF9; margin-bottom: 4px; }
+  .footer-desc { font-size: 12px; color: rgba(255,253,249,0.85); margin-bottom: 20px; line-height: 1.6; }
+  .footer-sep { color: rgba(255,253,249,0.5); font-size: 12px; margin: 0 8px; }
+  .footer-legal { font-size: 11px; color: rgba(255,253,249,0.75); line-height: 1.6; border-top: 1px solid rgba(255,253,249,0.25); padding-top: 16px; }
+  .footer-legal a { color: #F07E01; }
+  .intro-block { border-left: 3px solid #F07E01; padding-left: 18px; margin-bottom: 36px; }
+  .intro-block p { font-family: 'Archivo', Arial, sans-serif; font-size: 15px; line-height: 1.75; color: #4A4540; font-style: italic; }
+  @media (max-width: 480px) {
+    .header, .body-content, .footer { padding-left: 20px; padding-right: 20px; }
+    .header-title { font-size: 23px; }
+    .band-cell { padding: 10px 20px !important; font-size: 11px !important; letter-spacing: 0.5px !important; white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<div class="email-wrapper">
+
+  <div class="header">
+    <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom:16px;">
+      <tr>
+        <td style="padding-right:36px; vertical-align:middle;">
+          <img src="https://initia-vienne.com/newsletters/logo_newsletter.png" alt="initIA Vienne" width="120" height="54" style="width:120px; height:54px; display:block; border:0;">
+        </td>
+        <td style="vertical-align:middle;">
+          <div class="header-label">La newsletter</div>
+          <div class="header-title">L'IA en clair <span>·</span></div>
+        </td>
+      </tr>
+    </table>
+    <div style="font-size:12px; color:rgba(255,253,249,0.85);">
+      Par Bruno Repellin &nbsp;<span style="color:#F07E01;">|</span>&nbsp; initIA Vienne &nbsp;<span style="color:#F07E01;">|</span>&nbsp; Pour les curieux de l'IA
+    </div>
+  </div>
+
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F07E01;">
+    <tr>
+      <td class="band-cell" style="padding:10px 40px; font-size:12px; font-weight:700; color:#fff; letter-spacing:1px; text-transform:uppercase;">N° 15 &nbsp;·&nbsp; Décembre 2026</td>
+      <td class="band-cell" style="padding:10px 40px; font-size:12px; font-weight:700; color:#fff; letter-spacing:1px; text-transform:uppercase; text-align:right;">Lecture : 5 min &#9749;</td>
+    </tr>
+  </table>
+
+  <div class="body-content" style="padding: 40px 40px 0;">
+
+    <div class="intro-block" style="margin-top:36px;">
+      <p>Bonjour,<br><br>
+      Pour ce numéro de bilan, je vous propose un tour d'horizon de 2026. L'IA a avancé à une vitesse que peu de gens imaginaient et nos façons de l'utiliser ont changé avec elle. Trois repères pour s'y retrouver : les outils, les usages et la vigilance. Comme c'est un numéro de bilan, il est exceptionnellement plus long que d'habitude : comptez environ 5 minutes de lecture. Et puisque Noël approche, une petite image animée pour vous souhaiter de bonnes fêtes.</p>
+    </div>
+
+    <div class="image-block">
+      <img src="https://initia-vienne.com/newsletters/image_15.gif" alt="Image animée pour souhaiter un joyeux Noël" style="width:100%; display:block; border-radius: 0;">
+    </div>
+    <p class="image-caption">Image animée créée avec ChatGPT.</p>
+
+    <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom:20px;">
+      <tr>
+        <td style="background:#F4F1EC; border-radius: 0; padding:5px 14px 5px 10px;">
+          <table cellpadding="0" cellspacing="0" border="0"><tr>
+            <td style="width:9px; height:9px; background:#006D29; border-radius:50%; font-size:1px;">&nbsp;</td>
+            <td style="padding-left:8px; font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#7A7068; white-space:nowrap;">Pour tout le monde</td>
+          </tr></table>
+        </td>
+      </tr>
+    </table>
+
+    <div class="actu-block">
+      <div class="actu-label">&#9889; L'actu du moment</div>
+      <div class="actu-title">Une faille informatique met des sites publics en maintenance</div>
+      <p class="actu-body">Le 21 octobre, deux failles critiques ont été signalées dans PHP, un langage qui fait fonctionner près de 70 % des sites web selon les estimations. Par précaution, des sites publics comme ceux de préfectures, des impôts, de Météo-France ou de la Cnil ont été placés en maintenance le temps d'appliquer les correctifs, publiés le jour même.<br><br>Détail qui compte : au moins l'une de ces failles a été découverte avec l'aide de l'IA, par des spécialistes de la sécurité. La même IA qui aide à <strong>trouver</strong> les failles aide aussi à les <strong>exploiter</strong>. Voilà pourquoi les mises à jour comptent plus que jamais.</p>
+    </div>
+
+    <div class="section-eyebrow">Le sujet du mois</div>
+    <h2 class="section-title">2026 : tout est allé plus vite, soyons plus vigilants</h2>
+    <p class="section-body">Au début de l'année, l'IA servait surtout à répondre à des questions et à rédiger. Aujourd'hui elle raisonne mieux, agit à notre place et construit des outils. Cette accélération est une bonne nouvelle à condition de l'encadrer. Trois repères.<br><br><strong style="color:#006D29;">Les outils : plus de choix et des IA qui agissent.</strong> ChatGPT, Claude, Gemini et Vibe (l'assistant français de Mistral) se disputent désormais le terrain. Autre changement : les assistants ne se contentent plus de répondre. Ces « agents » naviguent sur le Web et réalisent des tâches à votre place. Et côté raisonnement, les mathématiques servent de test : en mai, un modèle d'OpenAI a réfuté une conjecture posée par Paul Erdős en 1946, avec une preuve vérifiée par des mathématiciens indépendants. En septembre, OpenAI a annoncé qu'un groupe d'agents avait produit une preuve sur l'un des « problèmes du prix du millénaire » (les équations de Navier-Stokes, qui décrivent l'écoulement des fluides). En octobre, elle a publié plusieurs centaines de manuscrits à des stades de vérification variables. Ces annonces font débat parmi les mathématiciens (vérification, crédit des travaux) mais la direction est claire : ces IA ne se contentent plus de répondre, elles cherchent.<br><br><strong style="color:#F07E01;">Les usages : on décrit, l'IA fabrique.</strong> J'en ai fait l'expérience : sans écrire une ligne de code j'ai obtenu une petite application, installée sur mon ordinateur, qui m'aide à mémoriser les atouts au tarot. Pour un atelier prévu en janvier je prépare aussi une application qui crée un devis Word à partir d'une fiche de tarifs Excel. Le cas d'usage ci-dessous montre la méthode.<br><br><strong style="color:#7A7068;">La vigilance : encore plus d'attention qu'en avril.</strong> Dans le <a href="https://initia-vienne.com/newsletters/newsletter_initia_vienne_n01_v6.html" style="color:#006D29; font-weight:700;">N°1</a>, je vous montrais une fausse image de passerelle effondrée à Vienne, fabriquée en quelques secondes. En atelier, j'ai poursuivi avec la même scène présentée comme une fausse capture de journal télévisé. Plusieurs participants m'ont alors dit qu'on ne pouvait donc plus croire aucune image. Les réflexes du N°1 (chercher la source, faire une recherche d'image inversée, se méfier de l'émotion) restent les bons. Ce qui change : depuis le 2 août, les règles européennes imposent d'étiqueter les contenus générés par IA, même si ce marquage est encore loin d'être généralisé. Autre évolution : le N°1 évoquait un modèle capable de repérer et d'exploiter des failles presque seul, gardé hors du public par son éditeur. En novembre, Google a décrit un premier outil de ce type utilisé par des attaquants. Les défenseurs utilisent aussi l'IA (ce sont des spécialistes de la sécurité qui ont trouvé les failles PHP) mais il faut être encore plus attentif qu'avant.</p>
+
+    <div class="section-eyebrow">Le cas d'usage</div>
+    <h2 class="section-title">« Mon application en dix minutes : l'exemple du tarot »</h2>
+    <p class="section-body">Je voulais m'entraîner à mieux mémoriser les atouts lors d'une partie de tarot. Environ dix minutes ont suffi pour obtenir mon application, sans écrire une ligne de code. Voici la méthode que vous pouvez appliquer à votre propre besoin.</p>
+
+    <table cellpadding="0" cellspacing="0" border="0" style="width:100%; margin-bottom:28px;">
+      <tr>
+        <td style="width:26px; vertical-align:top; padding-bottom:14px;"><div style="width:26px; height:26px; background:#006D29; color:#F07E01; border-radius:50%; display:inline-block; font-size:11px; font-weight:700; text-align:center; line-height:26px; font-family:Arial,sans-serif;">1</div></td>
+        <td style="padding-left:14px; font-size:14px; line-height:1.65; color:#3D3830; vertical-align:top; padding-bottom:14px;"><strong style="color:#006D29;">Décrire le besoin avec des mots simples.</strong> Écrivez ce que l'application doit faire, pour qui et ce que vous voulez voir à l'écran, comme si vous l'expliquiez à un voisin.</td>
+      </tr>
+      <tr>
+        <td style="width:26px; vertical-align:top; padding-bottom:14px;"><div style="width:26px; height:26px; background:#006D29; color:#F07E01; border-radius:50%; display:inline-block; font-size:11px; font-weight:700; text-align:center; line-height:26px; font-family:Arial,sans-serif;">2</div></td>
+        <td style="padding-left:14px; font-size:14px; line-height:1.65; color:#3D3830; vertical-align:top; padding-bottom:14px;"><strong style="color:#006D29;">Tester et ajuster.</strong> L'IA propose une première version. Essayez-la puis demandez des corrections en phrases ordinaires : « plus gros », « ajoute un compteur », « change les couleurs ».</td>
+      </tr>
+      <tr>
+        <td style="width:26px; vertical-align:top; padding-bottom:14px;"><div style="width:26px; height:26px; background:#006D29; color:#F07E01; border-radius:50%; display:inline-block; font-size:11px; font-weight:700; text-align:center; line-height:26px; font-family:Arial,sans-serif;">3</div></td>
+        <td style="padding-left:14px; font-size:14px; line-height:1.65; color:#3D3830; vertical-align:top; padding-bottom:14px;"><strong style="color:#006D29;">Vérifier avant de s'y fier.</strong> Contrôlez les résultats : calculs, noms, montants. Dans une application de devis par exemple, chaque total doit être relu avant l'envoi à un client.</td>
+      </tr>
+      <tr>
+        <td style="width:26px; vertical-align:top;"><div style="width:26px; height:26px; background:#006D29; color:#F07E01; border-radius:50%; display:inline-block; font-size:11px; font-weight:700; text-align:center; line-height:26px; font-family:Arial,sans-serif;">4</div></td>
+        <td style="padding-left:14px; font-size:14px; line-height:1.65; color:#3D3830; vertical-align:top;"><strong style="color:#006D29;">L'installer et garder une copie.</strong> Une fois satisfait, utilisez l'application sur votre ordinateur et conservez une sauvegarde. N'y saisissez pas de données sensibles tant que vous ignorez où elles sont enregistrées.</td>
+      </tr>
+    </table>
+
+    <div class="divider"></div>
+
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:36px 0 28px;">
+      <tr>
+        <td style="border-top:1px solid #D4C9B8; width:40%;"></td>
+        <td style="padding:0 14px; font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#B0A898; white-space:nowrap; text-align:center;">Pour ceux qui pratiquent déjà</td>
+        <td style="border-top:1px solid #D4C9B8; width:40%;"></td>
+      </tr>
+    </table>
+    <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom:20px;">
+      <tr>
+        <td style="background:#F4F1EC; border-radius: 0; padding:5px 14px 5px 10px;">
+          <table cellpadding="0" cellspacing="0" border="0"><tr>
+            <td style="width:9px; height:9px; background:#F07E01; border-radius:50%; font-size:1px;">&nbsp;</td>
+            <td style="padding-left:8px; font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#7A7068; white-space:nowrap;">Pour aller plus loin</td>
+          </tr></table>
+        </td>
+      </tr>
+    </table>
+
+    <div class="section-eyebrow">L'astuce du mois</div>
+    <div class="tool-card">
+      <div class="tool-badge">Prompt clé en main</div>
+      <div class="tool-title">Un prompt pour créer votre application</div>
+      <p style="font-size:14px; line-height:1.7; color:#3D3830; margin-bottom:16px;">Vous avez une idée d'outil pour vous ou pour votre association ? Voici un modèle de demande à adapter avec votre assistant habituel. Si le résultat ne convient pas, corrigez en phrases simples : « plus gros », « ajoute un bouton », « change les couleurs ».</p>
+      <div style="background:#E8F4EC; border-radius: 0; padding:16px 20px; margin-bottom:16px; border-left:3px solid #006D29;">
+        <p style="font-family:'Courier New', monospace; font-size:12px; line-height:1.9; color:#006D29; margin:0;">Crée-moi une petite application pour <strong>[objectif, par exemple : m'entraîner à mémoriser une liste]</strong>. Elle sera utilisée par <strong>[qui]</strong> sur <strong>[ordinateur ou téléphone]</strong>. À l'écran, je veux voir <strong>[les informations à afficher]</strong> et pouvoir <strong>[les actions à réaliser]</strong>. Utilise des textes et des couleurs très lisibles. Avant de commencer, pose-moi les questions qui te manquent. À la fin, explique-moi en trois lignes comment l'utiliser et dis-moi quelles données elle enregistre et où.</p>
+      </div>
+      <div style="background:#FFF8F0; border-radius: 0; padding:12px 16px; border-left:3px solid #F07E01;">
+        <p style="font-size:13px; line-height:1.65; color:#3D3830; margin:0;"><strong style="color:#F07E01;">À retenir :</strong> plus votre description est précise (qui l'utilise, sur quel appareil, ce qu'il faut voir à l'écran), plus la première version sera proche de ce que vous voulez. Demandez toujours à l'IA quelles données l'application enregistre et où.</p>
+      </div>
+    </div>
+
+    <div class="section-eyebrow">La question d'un participant</div>
+    <div class="question-block">
+      <p class="question-quote">"À mon âge, est-ce que je peux encore m'y mettre ?"</p>
+      <p class="question-answer"><strong>Oui : l'âge n'est pas le vrai sujet.</strong> Lors d'un atelier d'initiation, une participante de 91 ans a posé beaucoup de questions pertinentes. Ce qui comptait ce jour-là n'était pas son âge mais sa curiosité.<br><br><strong>Partir de zéro est possible.</strong> Les ateliers ne demandent aucun prérequis. Poser des questions, même très simples, est la meilleure façon de progresser.<br><br><strong>Commencer petit.</strong> Choisissez un seul usage au début : reformuler un courrier, préparer une liste de courses ou demander une explication. Vous élargirez ensuite à votre rythme.<br><br><strong>Et la vigilance ?</strong> Elle s'apprend aussi, avec les mêmes réflexes que ceux de ce numéro. Personne n'est trop jeune ni trop âgé pour les adopter.</p>
+    </div>
+
+    <div class="section-eyebrow">Le bilan en cinq réflexes</div>
+    <h2 class="section-title">Cinq réflexes à garder pour 2027</h2>
+    <p class="section-body">Si vous ne deviez retenir que cinq choses de ce numéro, ce seraient celles-ci.</p>
+    <table cellpadding="0" cellspacing="0" border="0" style="width:100%; margin-bottom:28px;">
+      <tr>
+        <td style="width:26px; vertical-align:top; padding-bottom:14px;"><div style="width:26px; height:26px; background:#006D29; color:#F07E01; border-radius:50%; display:inline-block; font-size:11px; font-weight:700; text-align:center; line-height:26px; font-family:Arial,sans-serif;">1</div></td>
+        <td style="padding-left:14px; font-size:14px; line-height:1.65; color:#3D3830; vertical-align:top; padding-bottom:14px;"><strong style="color:#006D29;">Vérifier la source.</strong> Avant de croire ou de partager une image, une vidéo ou un message, cherchez qui l'a publié et si des sources fiables le confirment.</td>
+      </tr>
+      <tr>
+        <td style="width:26px; vertical-align:top; padding-bottom:14px;"><div style="width:26px; height:26px; background:#006D29; color:#F07E01; border-radius:50%; display:inline-block; font-size:11px; font-weight:700; text-align:center; line-height:26px; font-family:Arial,sans-serif;">2</div></td>
+        <td style="padding-left:14px; font-size:14px; line-height:1.65; color:#3D3830; vertical-align:top; padding-bottom:14px;"><strong style="color:#006D29;">Relire ce que l'IA produit.</strong> Chiffres, noms, montants, dates : l'IA peut se tromper avec aplomb.</td>
+      </tr>
+      <tr>
+        <td style="width:26px; vertical-align:top; padding-bottom:14px;"><div style="width:26px; height:26px; background:#006D29; color:#F07E01; border-radius:50%; display:inline-block; font-size:11px; font-weight:700; text-align:center; line-height:26px; font-family:Arial,sans-serif;">3</div></td>
+        <td style="padding-left:14px; font-size:14px; line-height:1.65; color:#3D3830; vertical-align:top; padding-bottom:14px;"><strong style="color:#006D29;">Protéger vos données.</strong> Rien de confidentiel dans un outil dont vous ignorez le fonctionnement.</td>
+      </tr>
+      <tr>
+        <td style="width:26px; vertical-align:top; padding-bottom:14px;"><div style="width:26px; height:26px; background:#006D29; color:#F07E01; border-radius:50%; display:inline-block; font-size:11px; font-weight:700; text-align:center; line-height:26px; font-family:Arial,sans-serif;">4</div></td>
+        <td style="padding-left:14px; font-size:14px; line-height:1.65; color:#3D3830; vertical-align:top; padding-bottom:14px;"><strong style="color:#006D29;">Faire les mises à jour.</strong> Appareils, applications et sites : c'est le geste le plus simple face aux failles.</td>
+      </tr>
+      <tr>
+        <td style="width:26px; vertical-align:top;"><div style="width:26px; height:26px; background:#006D29; color:#F07E01; border-radius:50%; display:inline-block; font-size:11px; font-weight:700; text-align:center; line-height:26px; font-family:Arial,sans-serif;">5</div></td>
+        <td style="padding-left:14px; font-size:14px; line-height:1.65; color:#3D3830; vertical-align:top;"><strong style="color:#006D29;">Garder la main.</strong> L'IA propose, vous décidez et vous restez responsable de ce que vous publiez ou envoyez.</td>
+      </tr>
+    </table>
+
+    <div class="cta-block">
+      <p>Vous animez une association ou un réseau, ou vous travaillez dans une commune ? L'<strong>atelier d'initiation à l'IA</strong> dure 2 heures, avec des démonstrations en direct et sans aucun prérequis. Chacun repart avec des repères pour utiliser l'IA et rester vigilant.</p>
+      <a class="cta-button" href="https://initia-vienne.com/ateliers">Voir les prochaines dates &#8594;</a>
+    </div>
+
+    <div class="next-issue">
+      <div class="next-issue-label">Au prochain numéro</div>
+      <div class="next-issue-text">2027 : passer à la vitesse supérieure</div>
+      <div class="next-issue-sub">Trois résolutions pour utiliser l'IA avec plus d'ambition et plus de méthode.</div>
+    </div>
+
+    <div style="border:1.5px dashed #D4C9B8; padding:20px 24px; margin-bottom:36px;">
+      <div class="next-issue-label">À partager</div>
+      <p style="font-size:14px; line-height:1.7; color:#3D3830; margin:0;">Ce numéro peut aider quelqu'un de votre entourage, un proche ou un bénévole de votre association ? Envoyez-lui <a href="https://initia-vienne.com/newsletters/newsletter_initia_vienne_n15.html" style="color:#006D29; font-weight:700;">le lien de ce numéro</a> plutôt que l'email lui-même (il contient votre lien de désinscription personnel). Il pourra s'abonner gratuitement sur <a href="https://initia-vienne.com/newsletter" style="color:#006D29; font-weight:700;">initia-vienne.com/newsletter</a>.</p>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer-name">Bruno Repellin</div>
+    <div class="footer-desc">
+      initIA Vienne · Ateliers d'initiation à l'intelligence artificielle<br>
+      Pour les associations et centres sociaux, les collectivités et les réseaux professionnels de Vienne et des environs.
+    </div>
+    <div style="margin-bottom:20px;">
+      <a href="https://initia-vienne.com" style="font-size:13px; color:#F07E01; text-decoration:none; font-weight:500;">initia-vienne.com</a>
+      <span class="footer-sep">|</span>
+      <a href="mailto:initia.vienne@gmail.com" style="font-size:13px; color:#F07E01; text-decoration:none; font-weight:500;">initia.vienne@gmail.com</a>
+      <span class="footer-sep">|</span>
+      <a href="https://www.instagram.com/initia.vienne" style="font-size:13px; color:#F07E01; text-decoration:none; font-weight:500;">Instagram</a>
+      <span class="footer-sep">|</span>
+      <a href="https://www.linkedin.com/in/bruno-repellin-b1425a21" style="font-size:13px; color:#F07E01; text-decoration:none; font-weight:500;">LinkedIn</a>
+    </div>
+    <div class="footer-legal">
+      Vous lisez un numéro de la newsletter « L'IA en clair » d'initIA Vienne.<br><a href="https://initia-vienne.com/newsletter">S'abonner gratuitement</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
