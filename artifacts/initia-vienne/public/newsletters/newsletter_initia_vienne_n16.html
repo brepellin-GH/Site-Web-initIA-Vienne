@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'IA en clair · N°16 · initIA Vienne</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #F4F1EC; font-family: 'Archivo', Arial, sans-serif; color: #2C2825; -webkit-font-smoothing: antialiased; }
+  .email-wrapper { max-width: 620px; margin: 0 auto; background: #FAF3E8; }
+  .header { background: #006D29; padding: 28px 40px 24px; border-bottom: 4px solid #F07E01; }
+  .header-label { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #F07E01; margin-bottom: 4px; }
+  .header-title { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; font-size: 28px; color: #FFFDF9; line-height: 1.2; }
+  .header-title span { color: #F07E01; }
+  .section-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #F07E01; margin-bottom: 6px; }
+  .section-title { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; font-size: 21px; color: #006D29; line-height: 1.3; margin-bottom: 14px; }
+  .section-body { font-size: 15px; line-height: 1.8; color: #3D3830; margin-bottom: 24px; }
+  .section-body strong { color: #006D29; font-weight: 700; }
+  .image-block { margin: 20px 0 8px; border-radius: 0; overflow: hidden; }
+  .image-block img { width: 100%; display: block; }
+  .image-caption { font-size: 12px; color: #9A9088; text-align: center; margin-bottom: 24px; font-style: italic; padding: 0 10px; }
+  .actu-block { background: #FFF8F0; border-left: 4px solid #F07E01; border-radius: 0; padding: 20px 24px; margin-bottom: 28px; }
+  .actu-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #F07E01; margin-bottom: 8px; }
+  .actu-title { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; font-size: 17px; color: #006D29; margin-bottom: 10px; line-height: 1.3; }
+  .actu-body { font-size: 14px; line-height: 1.75; color: #3D3830; }
+  .actu-body strong { color: #006D29; }
+  .divider { height: 1px; background: #D4C9B8; margin: 28px 0; }
+  .tool-card { background: #F4F1EC; border-radius: 0; padding: 24px 26px; margin-bottom: 28px; }
+  .tool-badge { display: inline-block; background: #F07E01; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 0; margin-bottom: 10px; }
+  .tool-title { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; font-size: 17px; color: #006D29; margin-bottom: 16px; line-height: 1.3; }
+  .question-block { border: 1.5px solid #D4C9B8; border-radius: 0; padding: 24px 26px; margin-bottom: 28px; }
+  .question-quote { font-family: 'Archivo', Arial, sans-serif; font-size: 15px; font-style: italic; color: #4A4540; margin-bottom: 14px; line-height: 1.6; padding-left: 16px; border-left: 3px solid #F07E01; }
+  .question-answer { font-size: 14px; line-height: 1.75; color: #3D3830; }
+  .question-answer strong { color: #006D29; }
+  .cta-block { background: #006D29; border-radius: 0; padding: 26px 28px; margin-bottom: 36px; text-align: center; }
+  .cta-block p { font-size: 14px; line-height: 1.7; color: rgba(255,253,249,0.85); margin-bottom: 16px; }
+  .cta-block p strong { color: #FFFDF9; }
+  .cta-button { display: inline-block; background: #F07E01; color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; padding: 11px 24px; border-radius: 0; }
+  .next-issue { margin-bottom: 40px; padding: 20px 0; border-top: 1px dashed #D4C9B8; }
+  .next-issue-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #7A7068; margin-bottom: 8px; }
+  .next-issue-text { font-family: 'Archivo', Arial, sans-serif; font-size: 15px; color: #006D29; font-style: italic; margin-bottom: 4px; }
+  .next-issue-sub { font-size: 13px; color: #7A7068; }
+  .footer { background: #006D29; padding: 32px 40px; }
+  .footer-name { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; font-size: 16px; color: #FFFDF9; margin-bottom: 4px; }
+  .footer-desc { font-size: 12px; color: rgba(255,253,249,0.85); margin-bottom: 20px; line-height: 1.6; }
+  .footer-sep { color: rgba(255,253,249,0.5); font-size: 12px; margin: 0 8px; }
+  .footer-legal { font-size: 11px; color: rgba(255,253,249,0.75); line-height: 1.6; border-top: 1px solid rgba(255,253,249,0.25); padding-top: 16px; }
+  .footer-legal a { color: #F07E01; }
+  .intro-block { border-left: 3px solid #F07E01; padding-left: 18px; margin-bottom: 36px; }
+  .intro-block p { font-family: 'Archivo', Arial, sans-serif; font-size: 15px; line-height: 1.75; color: #4A4540; font-style: italic; }
+  @media (max-width: 480px) {
+    .header, .body-content, .footer { padding-left: 20px; padding-right: 20px; }
+    .header-title { font-size: 23px; }
+    .band-cell { padding: 10px 20px !important; font-size: 11px !important; letter-spacing: 0.5px !important; white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<div class="email-wrapper">
+
+  <div class="header">
+    <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom:16px;">
+      <tr>
+        <td style="padding-right:36px; vertical-align:middle;">
+          <img src="https://initia-vienne.com/newsletters/logo_newsletter.png" alt="initIA Vienne" width="120" height="54" style="width:120px; height:54px; display:block; border:0;">
+        </td>
+        <td style="vertical-align:middle;">
+          <div class="header-label">La newsletter</div>
+          <div class="header-title">L'IA en clair <span>·</span></div>
+        </td>
+      </tr>
+    </table>
+    <div style="font-size:12px; color:rgba(255,253,249,0.85);">
+      Par Bruno Repellin &nbsp;<span style="color:#F07E01;">|</span>&nbsp; initIA Vienne &nbsp;<span style="color:#F07E01;">|</span>&nbsp; Pour les curieux de l'IA
+    </div>
+  </div>
+
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F07E01;">
+    <tr>
+      <td class="band-cell" style="padding:10px 40px; font-size:12px; font-weight:700; color:#fff; letter-spacing:1px; text-transform:uppercase;">N° 16 &nbsp;·&nbsp; Décembre 2026</td>
+      <td class="band-cell" style="padding:10px 40px; font-size:12px; font-weight:700; color:#fff; letter-spacing:1px; text-transform:uppercase; text-align:right;">Lecture : 4 min &#9749;</td>
+    </tr>
+  </table>
+
+  <div class="body-content" style="padding: 40px 40px 0;">
+
+    <div class="intro-block" style="margin-top:36px;">
+      <p>Bonjour,<br><br>
+      Le numéro précédent s'est terminé sur une promesse : trois résolutions pour passer à la vitesse supérieure en 2027. Les voici. Elles tiennent en deux mots : plus d'ambition et plus de méthode. Aucune ne demande de compétence technique ni de budget, seulement un peu de temps pour les mettre sur le papier. Je vous souhaite d'avance une très belle année 2027 !</p>
+    </div>
+
+    <div class="image-block">
+      <img src="https://initia-vienne.com/newsletters/image_16.jpg" alt="Photo d'une table de travail avec une boussole posée près d'un carnet de notes, d'une feuille de règles manuscrite et d'un ordinateur portable, une main tenant un stylo" style="width:100%; display:block; border-radius: 0;">
+    </div>
+    <p class="image-caption">Image créée avec ChatGPT.</p>
+
+    <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom:20px;">
+      <tr>
+        <td style="background:#F4F1EC; border-radius: 0; padding:5px 14px 5px 10px;">
+          <table cellpadding="0" cellspacing="0" border="0"><tr>
+            <td style="width:9px; height:9px; background:#006D29; border-radius:50%; font-size:1px;">&nbsp;</td>
+            <td style="padding-left:8px; font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#7A7068; white-space:nowrap;">Pour tout le monde</td>
+          </tr></table>
+        </td>
+      </tr>
+    </table>
+
+    <div class="actu-block">
+      <div class="actu-label">&#9889; L'actu du moment</div>
+      <div class="actu-title">Agents IA : les autorités de protection de la vie privée fixent des repères</div>
+      <p class="actu-body">Jusqu'ici, un assistant comme ChatGPT, Claude, Gemini ou Vibe répondait à vos questions. Les <strong>agents</strong> vont plus loin : ils peuvent ouvrir des sites, lire vos fichiers ou remplir un formulaire à votre place.<br><br>
+      En novembre 2026, à Bruxelles, l'Assemblée mondiale des autorités de protection de la vie privée (plus de 130 autorités dans plus de 80 pays) a adopté une résolution sur les agents IA. Le texte n'impose aucune obligation nouvelle mais invite les organisations à fixer des repères : donner à l'agent le strict minimum d'accès, prévoir des moments où il doit demander l'avis d'un humain, pouvoir le suspendre ou l'interrompre et garder une trace de ses actions. Il pointe aussi un risque : réduire la supervision humaine pour gagner en efficacité. Ces repères s'adressent d'abord aux organisations, mais ils valent aussi pour nous : <strong>un agent, cela se supervise.</strong><br><br>
+      <span style="font-size:12px; color:#7A7068;">Source : <a href="https://globalprivacyassembly.com/wp-content/uploads/2026/11/Resolution-on-Agentic-AI-Final-FRA.pdf" style="color:#006D29;">Assemblée mondiale pour la protection de la vie privée, résolution sur une IA agentique respectueuse de la vie privée, novembre 2026</a></span></p>
+    </div>
+
+    <div class="section-eyebrow">Le sujet du mois</div>
+    <h2 class="section-title">Trois résolutions pour 2027</h2>
+    <p class="section-body">Plus d'ambition et plus de méthode : voici trois résolutions pour utiliser l'IA autrement cette année.<br><br>
+    <strong style="color:#006D29;">Résolution 1 : se fixer un cap plus ambitieux.</strong><br>
+    Reformuler un mail ou dresser une liste de courses reste utile, mais c'est le niveau d'entrée. Cette année, visez une tâche qui vous prend des heures chaque mois : préparer un dossier, analyser un long document, structurer un projet, organiser un événement. Posez-vous une question simple : qu'est-ce qui me prend le plus de temps pour le moins d'intérêt ? C'est là que l'IA vous rendra le plus de services.<br><br>
+    <strong style="color:#F07E01;">Résolution 2 : poser une charte d'usage d'une page.</strong><br>
+    Une page, pas un règlement : ce que je fais avec l'IA, ce que je ne fais pas, les informations que je ne saisis jamais et qui relit avant l'envoi. Elle met noir sur blanc les réflexes du numéro précédent et vous permet de trancher vite quand un doute apparaît.<br><br>
+    <strong style="color:#7A7068;">Résolution 3 : découvrir un premier agent, avec supervision.</strong><br>
+    Choisissez une seule tâche précise et sans enjeu, par exemple trier des fichiers ou préparer un brouillon. Donnez-lui le minimum d'accès et faites-vous demander confirmation avant toute action irréversible (envoyer, payer, supprimer). Il agit, vous décidez. Nous y reviendrons pas à pas dans un prochain numéro.</p>
+
+    <div class="section-eyebrow">Le cas d'usage</div>
+    <h2 class="section-title">« Écrire sa charte d'usage en une page »</h2>
+    <p class="section-body">Prenons la responsable d'une petite association qui utilise l'IA pour ses comptes rendus et ses courriers. Elle veut que chaque bénévole applique les mêmes règles.</p>
+
+    <table cellpadding="0" cellspacing="0" border="0" style="width:100%; margin-bottom:28px;">
+      <tr>
+        <td style="width:26px; vertical-align:top; padding-bottom:14px;"><div style="width:26px; height:26px; background:#006D29; color:#F07E01; border-radius:50%; display:inline-block; font-size:11px; font-weight:700; text-align:center; line-height:26px; font-family:Arial,sans-serif;">1</div></td>
+        <td style="padding-left:14px; font-size:14px; line-height:1.65; color:#3D3830; vertical-align:top; padding-bottom:14px;"><strong style="color:#006D29;">Lister les usages réels.</strong> Elle note tout ce que l'équipe fait déjà avec l'IA, même en passant : traduire un message, résumer un document, préparer une affiche. Une charte part de la réalité et non d'un idéal.</td>
+      </tr>
+      <tr>
+        <td style="width:26px; vertical-align:top; padding-bottom:14px;"><div style="width:26px; height:26px; background:#006D29; color:#F07E01; border-radius:50%; display:inline-block; font-size:11px; font-weight:700; text-align:center; line-height:26px; font-family:Arial,sans-serif;">2</div></td>
+        <td style="padding-left:14px; font-size:14px; line-height:1.65; color:#3D3830; vertical-align:top; padding-bottom:14px;"><strong style="color:#006D29;">Trancher ce qu'on fait et ce qu'on ne fait pas.</strong> Pour chaque usage, une réponse claire : oui, non ou oui sous conditions. Par exemple : oui pour un brouillon de courrier, non pour une décision qui concerne une personne.</td>
+      </tr>
+      <tr>
+        <td style="width:26px; vertical-align:top; padding-bottom:14px;"><div style="width:26px; height:26px; background:#006D29; color:#F07E01; border-radius:50%; display:inline-block; font-size:11px; font-weight:700; text-align:center; line-height:26px; font-family:Arial,sans-serif;">3</div></td>
+        <td style="padding-left:14px; font-size:14px; line-height:1.65; color:#3D3830; vertical-align:top; padding-bottom:14px;"><strong style="color:#006D29;">Fixer les données interdites et la relecture.</strong> Elle liste les informations qu'on ne saisit jamais (coordonnées des adhérents, informations de santé, dossiers de personnes) et désigne qui relit avant tout envoi ou publication.</td>
+      </tr>
+      <tr>
+        <td style="width:26px; vertical-align:top;"><div style="width:26px; height:26px; background:#006D29; color:#F07E01; border-radius:50%; display:inline-block; font-size:11px; font-weight:700; text-align:center; line-height:26px; font-family:Arial,sans-serif;">4</div></td>
+        <td style="padding-left:14px; font-size:14px; line-height:1.65; color:#3D3830; vertical-align:top;"><strong style="color:#006D29;">L'afficher et la revoir.</strong> Une seule page, imprimée ou partagée avec l'équipe. Elle la reprend deux fois par an : les outils changent vite et les usages aussi.</td>
+      </tr>
+    </table>
+
+    <div class="divider"></div>
+
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:36px 0 28px;">
+      <tr>
+        <td style="border-top:1px solid #D4C9B8; width:40%;"></td>
+        <td style="padding:0 14px; font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#B0A898; white-space:nowrap; text-align:center;">Pour ceux qui pratiquent déjà</td>
+        <td style="border-top:1px solid #D4C9B8; width:40%;"></td>
+      </tr>
+    </table>
+    <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom:20px;">
+      <tr>
+        <td style="background:#F4F1EC; border-radius: 0; padding:5px 14px 5px 10px;">
+          <table cellpadding="0" cellspacing="0" border="0"><tr>
+            <td style="width:9px; height:9px; background:#F07E01; border-radius:50%; font-size:1px;">&nbsp;</td>
+            <td style="padding-left:8px; font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#7A7068; white-space:nowrap;">Pour aller plus loin</td>
+          </tr></table>
+        </td>
+      </tr>
+    </table>
+
+    <div class="section-eyebrow">L'astuce du mois</div>
+    <div class="tool-card">
+      <div class="tool-badge">Prompt clé en main</div>
+      <div class="tool-title">Faire rédiger sa charte par l'IA, sans lui confier de données</div>
+      <p style="font-size:14px; line-height:1.7; color:#3D3830; margin-bottom:16px;">Plutôt que de partir d'une page blanche, laissez l'IA vous interviewer. Copiez ce prompt dans ChatGPT, Claude, Gemini ou Vibe, sans y mettre de nom ni de donnée personnelle :</p>
+      <div style="background:#E8F4EC; border-radius: 0; padding:16px 20px; margin-bottom:16px; border-left:3px solid #006D29;">
+        <p style="font-family:'Courier New', monospace; font-size:12px; line-height:1.9; color:#006D29; margin:0;">Aide-moi à rédiger une charte d'usage de l'IA d'une page.<br>Mon activité : <strong>[association, commerce, métier ou usage personnel]</strong>.<br>Les personnes concernées : <strong>[moi seul, mon équipe ou mes bénévoles]</strong>.<br>Pose-moi d'abord une question à la fois (huit au maximum) sur mes usages, les informations que je manipule et les risques que je crains. Attends mes réponses.<br>Ensuite, rédige la charte en quatre parties : ce que nous faisons, ce que nous ne faisons pas, les données que nous ne saisissons jamais, qui relit avant l'envoi.<br>Phrases courtes, sans jargon.</p>
+      </div>
+      <div style="background:#FFF8F0; border-radius: 0; padding:12px 16px; border-left:3px solid #F07E01;">
+        <p style="font-size:13px; line-height:1.65; color:#3D3830; margin:0;"><strong style="color:#F07E01;">À retenir :</strong> l'IA propose, vous décidez. Relisez chaque règle et gardez seulement celles que vous appliquerez vraiment. Si le premier jet est trop long ou trop général, demandez-lui de le raccourcir ou de l'adapter à un cas précis. Une fois votre charte relue, vous pourrez la placer dans les consignes de votre assistant : nous y reviendrons au prochain numéro.</p>
+      </div>
+    </div>
+
+    <div class="section-eyebrow">La question d'un participant</div>
+    <div class="question-block">
+      <p class="question-quote">"Un agent peut-il vraiment faire le travail à ma place ? J'ai peur de ne plus savoir ce qu'il fait."</p>
+      <p class="question-answer"><strong>Oui, pour une tâche simple et bien délimitée.</strong> Chaque matin, un petit agent que j'ai mis en place avec un assistant IA recherche les actualités de l'IA et m'envoie un digest par mail. C'est basique mais très utile. Et il ne fait pas ce qu'il veut : quand il a besoin d'accéder à certains sites, on me demande d'abord mon autorisation. La tâche est précise et les accès sont limités. Je lis le résultat en quelques minutes.<br><br>
+      <strong>Non, pour tout ce qui engage.</strong> Payer, écrire à des tiers, supprimer des fichiers, trancher pour quelqu'un : ces décisions restent les vôtres. Un agent peut se tromper ou mal comprendre une consigne. La responsabilité ne se délègue pas.<br><br>
+      <strong>Pour ne pas perdre le fil.</strong> Donnez-lui peu d'accès, demandez-lui d'annoncer ce qu'il va faire avant de le faire et relisez son compte rendu. Si un outil ne vous permet ni de voir ce qui a été fait ni de l'arrêter, ne lui confiez pas de tâche importante.</p>
+    </div>
+
+    <div class="cta-block">
+      <p>Envie de vous lancer ou d'aller plus loin ? L'<strong>atelier d'initiation</strong> dure 2 heures et ne demande aucun prérequis. Vous repartez avec des usages simples à reproduire chez vous. Des ateliers existent aussi pour les associations, les collectivités et les professionnels.</p>
+      <a class="cta-button" href="https://initia-vienne.com/ateliers">Voir les prochaines dates &#8594;</a>
+    </div>
+
+    <div class="next-issue">
+      <div class="next-issue-label">Au prochain numéro</div>
+      <div class="next-issue-text">Réglez votre assistant une fois pour toutes</div>
+      <div class="next-issue-sub">Personnaliser son style, créer un espace par activité et réutiliser ses meilleures consignes : un réglage de départ qui sert toute l'année.</div>
+    </div>
+
+    <div style="border:1.5px dashed #D4C9B8; padding:20px 24px; margin-bottom:36px;">
+      <div class="next-issue-label">À partager</div>
+      <p style="font-size:14px; line-height:1.7; color:#3D3830; margin:0;">Ce numéro peut aider quelqu'un de votre entourage, un proche ou un bénévole de votre association ? Envoyez-lui <a href="https://initia-vienne.com/newsletters/newsletter_initia_vienne_n16.html" style="color:#006D29; font-weight:700;">le lien de ce numéro</a> plutôt que l'email lui-même (il contient votre lien de désinscription personnel). Il pourra s'abonner gratuitement sur <a href="https://initia-vienne.com/newsletter" style="color:#006D29; font-weight:700;">initia-vienne.com/newsletter</a>.</p>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer-name">Bruno Repellin</div>
+    <div class="footer-desc">
+      initIA Vienne · Ateliers d'initiation à l'intelligence artificielle<br>
+      Pour les associations et centres sociaux, les collectivités et les réseaux professionnels de Vienne et des environs.
+    </div>
+    <div style="margin-bottom:20px;">
+      <a href="https://initia-vienne.com" style="font-size:13px; color:#F07E01; text-decoration:none; font-weight:500;">initia-vienne.com</a>
+      <span class="footer-sep">|</span>
+      <a href="mailto:initia.vienne@gmail.com" style="font-size:13px; color:#F07E01; text-decoration:none; font-weight:500;">initia.vienne@gmail.com</a>
+      <span class="footer-sep">|</span>
+      <a href="https://www.instagram.com/initia.vienne" style="font-size:13px; color:#F07E01; text-decoration:none; font-weight:500;">Instagram</a>
+      <span class="footer-sep">|</span>
+      <a href="https://www.linkedin.com/in/bruno-repellin-b1425a21" style="font-size:13px; color:#F07E01; text-decoration:none; font-weight:500;">LinkedIn</a>
+    </div>
+    <div class="footer-legal">
+      Vous lisez un numéro de la newsletter « L'IA en clair » d'initIA Vienne.<br>
+      <a href="https://initia-vienne.com/newsletter">S'abonner gratuitement</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
